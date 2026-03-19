@@ -1,0 +1,342 @@
+/* ============================================================
+   CLEAR SKY® — Pantalla de Verificación + Modales
+   Archivo: css/index.css
+   ============================================================ */
+
+/* ─── PÁGINA ──────────────────────────────────────────────── */
+.verify-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--sky-dark) 0%, var(--sky) 55%, var(--sky-light) 100%);
+  padding: 2rem 1.2rem;
+  position: relative;
+}
+
+/* ─── TARJETA CENTRAL ─────────────────────────────────────── */
+.verify-card {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 100%);
+  background: rgba(255,255,255,0.11);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,0.24);
+  border-radius: 26px;
+  padding: 3rem 2.6rem;
+  box-shadow: var(--shadow-card);
+  animation: scaleIn 0.55s var(--ease) both;
+  text-align: center;
+}
+
+/* ─── LOGO ────────────────────────────────────────────────── */
+.verify-logo {
+  display: inline-flex;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+.verify-logo .logo-clear { font-size: 2.9rem; }
+.verify-logo .logo-sky   { font-size: 1.85rem; }
+
+/* ─── TAGLINE ─────────────────────────────────────────────── */
+.verify-tagline {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.45;
+  margin-bottom: 1.9rem;
+  animation: fadeUp 0.55s 0.15s var(--ease) both;
+}
+.verify-tagline span {
+  font-weight: 300;
+  font-size: 0.93rem;
+  color: rgba(255,255,255,0.78);
+}
+
+/* ─── PÍLDORAS INFO ───────────────────────────────────────── */
+.verify-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 2.2rem;
+  text-align: left;
+  animation: fadeUp 0.55s 0.25s var(--ease) both;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 0.60rem 1rem;
+}
+.info-icon {
+  font-size: 0.95rem;
+  color: var(--sky-pale);
+  flex-shrink: 0;
+}
+.info-item span:last-child {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.86);
+}
+
+/* ─── FORMULARIO ──────────────────────────────────────────── */
+.verify-form-wrap {
+  animation: fadeUp 0.55s 0.38s var(--ease) both;
+}
+.verify-form-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  margin-bottom: 0.85rem;
+}
+.verify-input-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+.verify-input {
+  flex: 1;
+  height: 52px;
+  background: rgba(255,255,255,0.14);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  border-radius: 12px;
+  padding: 0 1.2rem;
+  font-family: var(--font);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.07em;
+  outline: none;
+  text-transform: uppercase;
+  transition: border-color var(--dur) var(--ease),
+              background   var(--dur) var(--ease);
+}
+.verify-input::placeholder {
+  color: rgba(255,255,255,0.35);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.verify-input:focus {
+  border-color: rgba(255,255,255,0.72);
+  background: rgba(255,255,255,0.20);
+}
+.verify-input.input--error {
+  border-color: #FF6B6B;
+  animation: shake 0.4s var(--ease);
+}
+
+.verify-btn {
+  height: 52px;
+  padding: 0 1.6rem;
+  background: var(--white);
+  color: var(--sky-dark);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  box-shadow: var(--shadow-btn);
+  transition: transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+  min-width: 108px;
+  white-space: nowrap;
+}
+.verify-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(26,159,216,0.50);
+}
+.verify-btn:active { transform: translateY(0); }
+.verify-btn:disabled { opacity: 0.60; cursor: not-allowed; }
+
+.btn-spinner svg {
+  width: 18px; height: 18px;
+  stroke: var(--sky-dark);
+  animation: spinIcon 0.75s linear infinite;
+}
+@keyframes spinIcon {
+  to { transform: rotate(360deg); }
+}
+
+.verify-hint {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.42);
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════
+   MODALES
+═══════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(8,18,24,0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 0.28s var(--ease) both;
+}
+.modal-overlay[hidden] { display: none; }
+
+.modal {
+  width: min(400px, 100%);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  animation: scaleIn 0.38s var(--ease) both;
+}
+
+/* ── Modal Éxito ── */
+.modal--success {
+  background: linear-gradient(150deg, #0C82C0 0%, #1DAEE8 100%);
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 30px 80px rgba(11,111,160,0.50);
+}
+
+/* ── Modal Error ── */
+.modal--error {
+  background: linear-gradient(150deg, #18303E 0%, #1E3F50 100%);
+  border: 1px solid rgba(255,107,107,0.28);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+}
+
+/* ── Ícono SVG animado ── */
+.modal-icon {
+  width: 82px; height: 82px;
+  margin: 0 auto 1.6rem;
+}
+
+/* Checkmark */
+.svg-circle {
+  fill: none;
+  stroke: rgba(255,255,255,0.28);
+  stroke-width: 2;
+  stroke-dasharray: 157;
+  stroke-dashoffset: 157;
+  animation: drawCircle 0.5s 0.1s ease forwards;
+}
+.svg-check {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: drawMark 0.38s 0.55s ease forwards;
+}
+
+/* Cruz */
+.svg-circle-err {
+  fill: none;
+  stroke: rgba(255,107,107,0.32);
+  stroke-width: 2;
+  stroke-dasharray: 157;
+  stroke-dashoffset: 157;
+  animation: drawCircle 0.5s 0.1s ease forwards;
+}
+.svg-cross-a,
+.svg-cross-b {
+  stroke: #FF6B6B;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+}
+.svg-cross-a { animation: drawMark 0.30s 0.52s ease forwards; }
+.svg-cross-b { animation: drawMark 0.30s 0.68s ease forwards; }
+
+/* ── Textos del modal ── */
+.modal-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.modal-title--err { color: #FF6B6B; }
+
+.modal-msg {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.84);
+  line-height: 1.72;
+  margin-bottom: 1.6rem;
+}
+.modal-msg strong { color: var(--white); font-weight: 700; }
+
+.modal-hint-small {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.46);
+  margin-top: 0.55rem;
+}
+
+/* ── Cuenta regresiva (5 segundos) ── */
+.modal-countdown {
+  font-size: 0.80rem;
+  color: rgba(255,255,255,0.50);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.modal-countdown strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+/* Barra de progreso de la cuenta regresiva */
+.countdown-bar-wrap {
+  height: 3px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 99px;
+  margin-top: 1rem;
+  overflow: hidden;
+}
+.countdown-bar {
+  height: 100%;
+  background: var(--white);
+  border-radius: 99px;
+  width: 100%;
+  /* La animación la controla JS con transition */
+  transition: width 3s linear;
+}
+
+/* ── Botón cerrar modal error ── */
+.modal-close-btn {
+  display: inline-block;
+  padding: 0.78rem 2.2rem;
+  background: rgba(255,107,107,0.15);
+  border: 1.5px solid rgba(255,107,107,0.38);
+  color: #FF8080;
+  font-family: var(--font);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+.modal-close-btn:hover {
+  background: rgba(255,107,107,0.26);
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .verify-card { padding: 2.2rem 1.5rem; }
+  .verify-logo .logo-clear { font-size: 2.3rem; }
+  .verify-logo .logo-sky   { font-size: 1.5rem; }
+  .verify-input-row { flex-direction: column; }
+  .verify-btn { width: 100%; height: 48px; }
+}
